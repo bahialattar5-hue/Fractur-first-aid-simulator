@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكي الإسعافات الأولية للكسور والإصابات | Fracture First Aid Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Header with Navigation & Language Switcher -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✚</div>
+        <div class="brand-text">
+          <h1 class="brand-title" data-i18n="appTitle">محاكي الإسعافات الأولية للكسور</h1>
+          <p class="brand-subtitle" data-i18n="appSubtitle">التدريب التفاعلي وتقييم التثبيت الذكي</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-section="basics" id="nav-basics">
+          <span class="nav-icon" aria-hidden="true">📘</span>
+          <span data-i18n="navBasics">المعلومات العامة</span>
+        </button>
+        <button type="button" class="nav-btn" data-section="simulator" id="nav-simulator">
+          <span class="nav-icon" aria-hidden="true">🩺</span>
+          <span data-i18n="navSimulator">محاكي السيناريوهات</span>
+        </button>
+        <button type="button" class="nav-btn" data-section="trainer" id="nav-trainer">
+          <span class="nav-icon" aria-hidden="true">📷</span>
+          <span data-i18n="navTrainer">المدرب الذكي بالكاميرا</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch Language">
+          <span class="lang-pill-ar">عربي</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-pill-en">English</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- SECTION 1: FIRST AID BASICS -->
+    <section id="section-basics" class="app-section active" aria-labelledby="nav-basics">
+      <div class="section-hero">
+        <div>
+          <span class="badge badge-primary" data-i18n="basicsBadge">القسم التعليمي</span>
+          <h2 class="section-title" data-i18n="basicsTitle">مبادئ الإسعافات الأولية وأساسيات الكسور</h2>
+          <p class="section-desc" data-i18n="basicsDesc">تعرّف على أنواع الكسور، الأعراض التحذيرية، خطوات التثبيت الصحيحة، الممنوعات الطبية، وتقييم ABCDE قبل بدء المحاكاة.</p>
+        </div>
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-primary" id="btn-goto-simulator" data-i18n="startSimulatorCta">ابدأ المحاكاة التفاعلية</button>
+          <button type="button" class="btn btn-outline" id="btn-goto-trainer" data-i18n="startTrainerCta">جرّب مدرب الكاميرا</button>
+        </div>
+      </div>
+
+      <!-- Basics Sub-tabs -->
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab active" data-tab="fractures" role="tab" aria-selected="true" data-i18n="tabFractures">أنواع الكسور والأعراض</button>
+        <button type="button" class="sub-tab" data-tab="splinting" role="tab" aria-selected="false" data-i18n="tabSplinting">التثبيت بالجبيرة وحمالة الذراع</button>
+        <button type="button" class="sub-tab" data-tab="donts" role="tab" aria-selected="false" data-i18n="tabDonts">الممنوعات الطبية</button>
+        <button type="button" class="sub-tab" data-tab="general" role="tab" aria-selected="false" data-i18n="tabGeneral">ABCDE والطوارئ الشائعة</button>
+      </div>
+
+      <div id="basics-content" class="basics-panel"></div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE SCENARIO SIMULATOR -->
+    <section id="section-simulator" class="app-section" aria-labelledby="nav-simulator" hidden>
+      <div class="section-hero">
+        <div>
+          <span class="badge badge-accent" data-i18n="simBadge">التدريب العملي</span>
+          <h2 class="section-title" data-i18n="simTitle">محاكي السيناريوهات التفاعلي (4 حالات)</h2>
+          <p class="section-desc" data-i18n="simDesc">اختر الأدوات المناسبة ثم رتّب خطوات الإسعاف بالتسلسل الصحيح. ستتلقى تنبيهاً طبياً فورياً عند ارتكاب أي خطأ.</p>
+        </div>
+        <div class="sim-score-box">
+          <div class="score-stat">
+            <span class="score-label" data-i18n="simCompletedLabel">الحالات المكتملة</span>
+            <strong class="score-value" id="sim-completed-count">0 / 4</strong>
+          </div>
+          <div class="score-stat">
+            <span class="score-label" data-i18n="simTotalScoreLabel">النتيجة الكلية</span>
+            <strong class="score-value" id="sim-total-score">0%</strong>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" id="btn-sim-reset-all" data-i18n="simResetAll">إعادة التدريب</button>
+        </div>
+      </div>
+
+      <!-- Scenario Selector Cards -->
+      <div class="scenario-selector" id="scenario-selector"></div>
+
+      <!-- Active Scenario Workspace -->
+      <div id="scenario-workspace" class="scenario-workspace"></div>
+
+      <!-- Overall Final Report Panel -->
+      <div id="final-report-panel" class="final-report-panel" hidden></div>
+    </section>
+
+    <!-- SECTION 3: AI POSE TRAINER -->
+    <section id="section-trainer" class="app-section" aria-labelledby="nav-trainer" hidden>
+      <div class="section-hero">
+        <div>
+          <span class="badge badge-success" data-i18n="trainerBadge">الذكاء الاصطناعي بالكاميرا</span>
+          <h2 class="section-title" data-i18n="trainerTitle">المدرب الذكي لزاوية تثبيت الذراع (90°)</h2>
+          <p class="section-desc" data-i18n="trainerDesc">يستخدم نموذج MediaPipe Pose Landmarker لقياس زاوية مفصل الكوع مباشرة والتأكد من وضع الساعد في الزاوية المثالية لحمالة الذراع (80°–100°).</p>
+        </div>
+      </div>
+
+      <div class="trainer-layout">
+        <div class="trainer-stage-card">
+          <div class="trainer-controls">
+            <button type="button" class="btn btn-primary" id="btn-toggle-camera" data-i18n="trainerStartCam">تشغيل الكاميرا</button>
+
+            <label class="control-group">
+              <span data-i18n="trainerArmLabel">الذراع المستهدفة:</span>
+              <select id="trainer-arm-select" class="select-input">
+                <option value="auto" data-i18n="armAuto">تلقائي (الأكثر وضوحاً)</option>
+                <option value="left" data-i18n="armLeft">الذراع اليسرى</option>
+                <option value="right" data-i18n="armRight">الذراع اليمنى</option>
+              </select>
+            </label>
+
+            <label class="checkbox-toggle">
+              <input type="checkbox" id="trainer-mirror-toggle" checked />
+              <span data-i18n="trainerMirror">عكس الصورة (مرآة)</span>
+            </label>
+
+            <label class="checkbox-toggle">
+              <input type="checkbox" id="trainer-demo-toggle" />
+              <span data-i18n="trainerDemoMode">وضع المحاكاة بدون كاميرا</span>
+            </label>
+          </div>
+
+          <div class="demo-slider-bar" id="demo-slider-bar" hidden>
+            <label for="demo-angle-slider" data-i18n="trainerDemoSliderLabel">اختبار زاوية الكوع يدوياً:</label>
+            <input type="range" id="demo-angle-slider" min="30" max="170" value="135" />
+            <span id="demo-angle-readout" class="demo-readout">135°</span>
+          </div>
+
+          <div class="video-stage">
+            <video id="pose-video" playsinline muted></video>
+            <canvas id="pose-canvas"></canvas>
+
+            <div class="stage-placeholder" id="stage-placeholder">
+              <div class="placeholder-icon" aria-hidden="true">🎥</div>
+              <p data-i18n="trainerPlaceholder">اضغط «تشغيل الكاميرا» وابتعد خطوة لتظهر الكتف والكوع والرسغ بوضوح، أو فعّل «وضع المحاكاة بدون كاميرا» للتجربة الفورية.</p>
+            </div>
+
+            <div class="hud-overlay">
+              <div class="hud-badge">
+                <span class="hud-label" data-i18n="hudAngle">زاوية الكوع</span>
+                <strong class="hud-value" id="hud-angle-value">--°</strong>
+              </div>
+              <div class="hud-badge">
+                <span class="hud-label" data-i18n="hudTarget">المدى المثالي</span>
+                <strong class="hud-value">80° – 100°</strong>
+              </div>
+              <div class="hud-badge">
+                <span class="hud-label" data-i18n="hudHold">ثبات الوضعية</span>
+                <strong class="hud-value" id="hud-hold-value">0.0s / 5.0s</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hold-progress-track" aria-label="Hold Progress">
+            <div class="hold-progress-fill" id="hold-progress-fill"></div>
+          </div>
+        </div>
+
+        <aside class="trainer-sidebar">
+          <div class="coaching-card" id="coaching-card">
+            <div class="coaching-status-pill" id="coaching-status-pill" data-i18n="coachIdleTitle">في انتظار التشغيل</div>
+            <h3 class="coaching-headline" id="coaching-headline" data-i18n="coachIdleMsg">شغّل الكاميرا أو وضع المحاكاة لبدء تقييم زاوية تثبيت الذراع.</h3>
+            <p class="coaching-sub" id="coaching-sub" data-i18n="coachIdleSub">الهدف الطبي: ثني الكوع بزاوية تقارب 90° دون شد أو تحريك قسري إذا كان هناك ألم شديد أو تشوه.</p>
+          </div>
+
+          <div class="trainer-checklist-card">
+            <h4 data-i18n="trainerRulesTitle">إرشادات التثبيت السليم أثناء التدريب</h4>
+            <ul class="checklist-ul" id="trainer-rules-list"></ul>
+          </div>
+
+          <div class="alert alert-warning" id="trainer-safety-note">
+            <strong data-i18n="trainerSafetyTitle">تنبيه طبي مهم:</strong>
+            <span data-i18n="trainerSafetyBody">في الواقع العملي، لا تجبر مصاباً على ثني مرفق متصلب أو مشوّه للوصول لزاوية 90°؛ ثبّته في الوضعية التي وُجد عليها.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerDisclaimer">أداة تعليمية تدريبية مبنية على محاضرات مقرر الإسعافات الأولية — لا تُغني عن التدريب العملي أو الرعاية الطبية الطارئة (الإسعاف في مصر: 123).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
