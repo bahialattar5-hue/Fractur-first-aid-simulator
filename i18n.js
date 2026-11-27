@@ -8,6 +8,8 @@ export const TRANSLATIONS = {
     navBasics: "المعلومات العامة",
     navSimulator: "محاكي السيناريوهات",
     navTrainer: "المدرب الذكي بالكاميرا",
+    themeToggleDarkLabel: "التبديل إلى الوضع الليلي",
+    themeToggleLightLabel: "التبديل إلى الوضع النهاري",
 
     // Basics Section
     basicsBadge: "القسم التعليمي",
@@ -384,6 +386,8 @@ export const TRANSLATIONS = {
     navBasics: "First Aid Basics",
     navSimulator: "Interactive Simulator",
     navTrainer: "AI Pose Trainer",
+    themeToggleDarkLabel: "Switch to Dark Mode",
+    themeToggleLightLabel: "Switch to Light Mode",
 
     // Basics Section
     basicsBadge: "Learning Module",

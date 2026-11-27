@@ -38,6 +38,55 @@
   --transition: 0.2s ease;
 }
 
+/* =========================================================
+   DARK MODE — variable overrides
+   ========================================================= */
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #162032;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --primary-soft: #1e3a5f;
+
+  --accent: #14b8a6;
+  --accent-soft: #0f2d2b;
+
+  --success: #22c55e;
+  --success-soft: #052e16;
+  --success-border: #166534;
+
+  --warning: #f59e0b;
+  --warning-soft: #2d1a00;
+  --warning-border: #92400e;
+
+  --danger: #f87171;
+  --danger-soft: #2d0a0a;
+  --danger-border: #991b1b;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .app-header {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+[data-theme="dark"] .alert-warning { color: #fde68a; }
+[data-theme="dark"] .alert-danger  { color: #fca5a5; }
+[data-theme="dark"] .alert-success { color: #86efac; }
+[data-theme="dark"] .alert-info    { color: #93c5fd; }
+
+[data-theme="dark"] .timeline-slot.filled { color: #86efac; }
+
+[data-theme="dark"] .select-input {
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
@@ -172,6 +221,48 @@ html[dir="ltr"] body {
 
 .lang-toggle:hover {
   background: var(--primary-soft);
+}
+
+/* ---- Header actions wrapper ---- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ---- Theme Toggle Button ---- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding-block: 0.45rem;
+  padding-inline: 0.75rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--surface-alt);
+  border-color: var(--primary);
+}
+
+/* Highlight the active pill */
+[data-theme="dark"]  .theme-pill-dark,
+[data-theme="light"] .theme-pill-light {
+  opacity: 1;
+  font-weight: 800;
+}
+
+[data-theme="dark"]  .theme-pill-light,
+[data-theme="light"] .theme-pill-dark {
+  opacity: 0.45;
 }
 
 html[lang="ar"] .lang-pill-ar,
@@ -1017,10 +1108,213 @@ html[lang="en"] .lang-pill-en {
   margin: 0;
 }
 
-/* Responsive */
+/* =========================================================
+   RESPONSIVE — Tablet & Mobile
+   ========================================================= */
+
+/* ---- Tablet (≤ 900px) ---- */
 @media (max-width: 900px) {
   .steps-split,
   .trainer-layout {
     grid-template-columns: 1fr;
   }
+
+  .section-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sim-score-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scenario-selector {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+/* ---- Mobile (≤ 600px) ---- */
+@media (max-width: 600px) {
+  html { font-size: 15px; }
+
+  .container {
+    width: min(100%, calc(100% - 1rem));
+  }
+
+  .header-inner {
+    gap: 0.6rem;
+    padding-block: 0.65rem;
+  }
+
+  .brand-title { font-size: 0.95rem; }
+  .brand-subtitle { display: none; }
+  .brand-icon {
+    inline-size: 36px;
+    block-size: 36px;
+    font-size: 1.1rem;
+  }
+
+  .main-nav {
+    gap: 0.35rem;
+    order: 3;
+    inline-size: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-block-end: 0.25rem;
+    scrollbar-width: thin;
+  }
+
+  .nav-btn {
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-btn .nav-icon { font-size: 1rem; }
+
+  .header-actions { gap: 0.35rem; }
+
+  .lang-toggle,
+  .theme-toggle {
+    padding-block: 0.4rem;
+    padding-inline: 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .lang-sep { display: none; }
+
+  .section-hero {
+    padding-block: 1rem;
+    padding-inline: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .section-title { font-size: 1.15rem; }
+  .section-desc  { font-size: 0.88rem; }
+
+  .hero-cta-group {
+    flex-direction: column;
+    inline-size: 100%;
+  }
+
+  .hero-cta-group .btn {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .sub-tabs {
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .sub-tab {
+    padding-block: 0.55rem;
+    padding-inline: 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  .grid-2,
+  .grid-3,
+  .abcde-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card { padding: 1rem; }
+
+  /* Simulator mobile */
+  .sim-score-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .scenario-selector {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .scenario-workspace { padding: 1rem; }
+
+  .scenario-header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tools-grid { grid-template-columns: 1fr; }
+
+  .tool-btn {
+    padding-block: 0.9rem;
+    padding-inline: 1rem;
+    font-size: 0.92rem;
+    min-block-size: 48px;
+  }
+
+  .steps-split { grid-template-columns: 1fr; }
+
+  .step-choice-btn {
+    padding-block: 0.85rem;
+    padding-inline: 1rem;
+    font-size: 0.88rem;
+    min-block-size: 48px;
+  }
+
+  .timeline-slot {
+    padding-block: 0.7rem;
+    padding-inline: 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  .final-report-panel { padding: 1rem; }
+
+  /* Trainer mobile */
+  .trainer-layout { grid-template-columns: 1fr; }
+
+  .trainer-stage-card { padding: 0.85rem; }
+
+  .trainer-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .btn#btn-toggle-camera {
+    inline-size: 100%;
+    justify-content: center;
+    min-block-size: 48px;
+  }
+
+  .video-stage { aspect-ratio: 4 / 3; }
+
+  .hud-overlay { gap: 0.35rem; }
+
+  .hud-badge {
+    padding-block: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  .hud-label { font-size: 0.65rem; }
+  .hud-value { font-size: 0.88rem; }
+
+  .demo-slider-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .demo-slider-bar input[type="range"] {
+    inline-size: 100%;
+    min-inline-size: unset;
+  }
+}
+
+/* ---- Very small (≤ 400px) ---- */
+@media (max-width: 400px) {
+  .scenario-selector { grid-template-columns: 1fr; }
+  .lang-sep { display: none; }
+  .brand-title { font-size: 0.85rem; }
 }

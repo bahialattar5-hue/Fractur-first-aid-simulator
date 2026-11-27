@@ -1,8 +1,11 @@
 import { TRANSLATIONS } from "./i18n.js";
 import { PoseTrainerController } from "./poseTrainer.js";
 
+const THEME_STORAGE_KEY = "fractureAppTheme";
+
 const state = {
   lang: "ar",
+  theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
   activeSection: "basics",
   activeBasicsTab: "fractures",
   activeScenarioIdx: 0,
@@ -46,6 +49,33 @@ function initScenarioProgress(forceReset = false) {
 }
 
 // ========================
+// THEME (DARK / LIGHT MODE)
+// ========================
+function applyTheme(theme, persist = true) {
+  state.theme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = state.theme;
+
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, state.theme);
+    } catch (e) {}
+  }
+
+  updateThemeButtonA11y();
+}
+
+function updateThemeButtonA11y() {
+  const themeBtn = document.getElementById("theme-toggle");
+  if (!themeBtn) return;
+  const dict = t();
+  const isDark = state.theme === "dark";
+  const label = isDark ? dict.themeToggleLightLabel : dict.themeToggleDarkLabel;
+  themeBtn.setAttribute("aria-pressed", String(isDark));
+  themeBtn.setAttribute("aria-label", label);
+  themeBtn.setAttribute("title", label);
+}
+
+// ========================
 // I18N & RTL/LTR ENGINE
 // ========================
 function setLanguage(lang) {
@@ -60,6 +90,8 @@ function setLanguage(lang) {
       el.textContent = dict[key];
     }
   });
+
+  updateThemeButtonA11y();
 
   // Update camera toggle button text accurately
   const camBtn = document.getElementById("btn-toggle-camera");
@@ -154,22 +186,22 @@ function renderBasics() {
           <h3 class="card-title">${data.slingTitle}</h3>
           <div class="diagram-box" aria-label="${data.slingDiagramTitle}">
             <svg viewBox="0 0 360 190" width="340" height="180" role="img">
-              <rect x="0" y="0" width="360" height="190" rx="12" fill="#ffffff" />
+              <rect x="0" y="0" width="360" height="190" rx="12" fill="var(--surface)" />
               <!-- Torso & Head silhouette -->
-              <circle cx="155" cy="34" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-              <path d="M120 62 Q155 54 190 62 L198 165 L112 165 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+              <circle cx="155" cy="34" r="18" fill="var(--surface-alt)" stroke="var(--text-muted)" stroke-width="2" />
+              <path d="M120 62 Q155 54 190 62 L198 165 L112 165 Z" fill="var(--surface-alt)" stroke="var(--text-muted)" stroke-width="2" />
               <!-- Triangular Sling -->
-              <polygon points="175,62 115,126 196,126" fill="rgba(15, 98, 254, 0.16)" stroke="#0f62fe" stroke-width="2.5" />
+              <polygon points="175,62 115,126 196,126" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" />
               <!-- Bent Arm at 90 degrees -->
-              <path d="M122 72 L122 124 L196 124" fill="none" stroke="#0d9488" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M122 72 L122 124 L196 124" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
               <!-- Exposed Fingers -->
-              <circle cx="204" cy="124" r="7" fill="#22c55e" />
+              <circle cx="204" cy="124" r="7" fill="var(--success)" />
               <!-- Knot on uninjured shoulder -->
-              <circle cx="176" cy="60" r="5" fill="#b91c1c" />
+              <circle cx="176" cy="60" r="5" fill="var(--danger)" />
               <!-- Labels -->
-              <text x="15" y="148" font-size="11" font-weight="700" fill="#0f172a">${cap.elbow}</text>
-              <text x="198" y="54" font-size="11" font-weight="700" fill="#b91c1c">${cap.knot}</text>
-              <text x="195" y="148" font-size="11" font-weight="700" fill="#15803d">${cap.fingers}</text>
+              <text x="15" y="148" font-size="11" font-weight="700" fill="var(--text)">${cap.elbow}</text>
+              <text x="198" y="54" font-size="11" font-weight="700" fill="var(--danger)">${cap.knot}</text>
+              <text x="195" y="148" font-size="11" font-weight="700" fill="var(--success)">${cap.fingers}</text>
             </svg>
           </div>
           <ol class="clean-list">
@@ -725,6 +757,11 @@ function initApp() {
   initScenarioProgress(true);
   initPoseTrainer();
 
+  // Theme switcher
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    applyTheme(state.theme === "dark" ? "light" : "dark", true);
+  });
+
   // Language switcher
   document.getElementById("lang-toggle").addEventListener("click", () => {
     setLanguage(state.lang === "ar" ? "en" : "ar");
@@ -760,6 +797,7 @@ function initApp() {
   });
 
   // Initial render
+  applyTheme(state.theme, false);
   setLanguage("ar");
 }
 
